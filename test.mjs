@@ -187,10 +187,15 @@ check(/Music clubs/i.test(useCases) && /K-pop Listening Club/.test(useCases) && 
 check(/id="kpop-safety"/.test(useCases) && /Invite-only access/.test(useCases) && /invite codes that expire/.test(useCases), 'use-cases is missing invite-only K-pop safety copy');
 check(/picks a nickname/.test(useCases) && /agrees to the club rules/.test(useCases), 'use-cases is missing join-time nickname and club rules');
 check(/report a post in one tap/.test(useCases) && /Spoiler-tagged notes stay covered/.test(useCases), 'use-cases is missing one-tap reporting or spoiler controls');
-check(/Reported posts/.test(useCases) && /append-only audit log/.test(useCases) && /One-click hide/.test(useCases), 'use-cases is missing organizer moderation or the audit log');
+check(/Reported posts/.test(useCases) && /activity history cannot be changed or deleted/.test(useCases) && /One-click hide/.test(useCases), 'use-cases is missing organizer moderation or the audit log');
 check(/Interactive Demo Mode/.test(useCases) && /Organizer and Member views/.test(useCases), 'use-cases is missing Interactive Demo Mode for Organizer and Member views');
 check(/public clickable K-pop demo is not live yet/.test(useCases) && /public clickable demo is not live yet/.test(useCases), 'use-cases must say the K-pop demo is not live yet');
 check(!/demo\.refugesite\.com\/demo\/kpop-club/.test(useCases) && !/kpop[0-9]*\.refugesite\.com/.test(useCases), 'use-cases must not send visitors to an undeployed or private K-pop host');
+const musicSection = useCases.match(/<section[^>]*id="music"[\s\S]*?<\/section>/);
+check(!!musicSection, 'use-cases is missing the Music Club section');
+if (musicSection) {
+  check(!/href="https?:\/\//.test(musicSection[0]), 'Music Club section must not include a live demo link while the K-pop demo is unavailable');
+}
 check(!/refuge-kpop-demo/.test(useCases), 'use-cases must not link the private K-pop planning repo');
 check(/K-pop Listening Club/.test(home) && /music clubs/i.test(home), 'home is missing Music Club / K-pop Listening Club coverage');
 check(!/demo\.refugesite\.com\/demo\/kpop-club/.test(home), 'home must not send visitors to an undeployed K-pop demo path');
@@ -310,7 +315,7 @@ check(existsSync('docs/wiki/Home.md') && existsSync('docs/wiki/Music-Clubs.md'),
 if (existsSync('docs/wiki/Music-Clubs.md')) {
   const wikiMusic = read('docs/wiki/Music-Clubs.md');
   check(/K-pop Listening Club/.test(wikiMusic) && /invite-only/i.test(wikiMusic) && /Reported posts/.test(wikiMusic) && /Demo Mode/.test(wikiMusic), 'Music Clubs wiki page is missing safety or demo-mode notes');
-  check(/not on the live host yet/i.test(wikiMusic), 'Music Clubs wiki page must say the public K-pop demo is not live yet');
+  check(/not on the public demo website yet/i.test(wikiMusic), 'Music Clubs wiki page must say the public K-pop demo is not live yet');
   check(!/demo\.refugesite\.com\/demo\/kpop-club/.test(wikiMusic) && !/refuge-kpop-demo/.test(wikiMusic), 'Music Clubs wiki page must not send readers to an undeployed or private K-pop host');
 }
 check(/Coming soon/.test(readme) && /Request early access|early-access form/i.test(readme), 'README drops the coming-soon fallback or the early-access form');

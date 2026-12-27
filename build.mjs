@@ -181,7 +181,7 @@ const rhythmCards = [
       ['Spoiler-covered track notes', 'Tap to reveal', 'open'],
       ['Organizer Reported posts queue', 'One-tap hide', ''],
     ],
-    footer: 'Built for the fictional Starlight Listening Club. The public clickable demo is not on the live host yet.',
+    footer: 'Built for the fictional Starlight Listening Club. The public clickable demo is not on the public demo website yet.',
   },
 ];
 
@@ -584,12 +584,12 @@ const useCases = [
     </article>
     <article class="card">
       <h3>Organizer moderation and audit log</h3>
-      <p>Organizers work from a dedicated Reported posts queue. One-click hide actions update member feeds right away. An append-only audit log records reports, hides, invites, joins, and role changes so organizers can see what happened.</p>
+      <p>Organizers work from a dedicated Reported posts queue. One-click hide actions update member feeds right away. An audit log records reports, hides, invites, joins, and role changes. That activity history cannot be changed or deleted, so organizers can see what happened.</p>
       <p class="mb-0">${statusBadge.built}</p>
     </article>
     <article class="card">
       <h3>Interactive Demo Mode</h3>
-      <p>Organizers and parents can preview both Organizer and Member views in Demo Mode, with sample reports and no real member accounts. The public clickable K-pop demo is coming soon, after the live host is updated.</p>
+      <p>Organizers and parents can preview both Organizer and Member views in Demo Mode, with sample reports and no real member accounts. The public clickable K-pop demo is coming soon, after the public demo website is updated.</p>
       <p class="mb-0">${statusBadge.built} ${statusBadge.soon}</p>
     </article>
   </div>
@@ -645,8 +645,8 @@ const comparePage = `
 ${rivals.map((r) => `<section class="wrap block" id="${r.id}"><h2>Refuge vs ${r.name}</h2><div class="grid2"><article class="card"><h3>What ${r.name} says on its site</h3><ul>${r.says.map((x) => `<li>${x}</li>`).join('')}</ul><p class="muted">Source: <a href="${r.src}" rel="noopener">${r.src.replace('https://', '')}</a></p></article><article class="card"><h3>Where each fits</h3><p><strong>Choose ${r.name} if:</strong> ${r.pick}</p><p><strong>Where Refuge differs:</strong> ${r.diff}</p></article></div></section>`).join('\n')}`;
 
 const roadmap = {
-  Now: [...offer.roadmapNow, 'A live community demo you can open in your browser at demo.refugesite.com.', 'Core community app foundation already running every week for a real faith-based community with calm, sensory-friendly themes.', 'Small club demos: a running club schedule and a golf tee-time sheet.', 'K-pop Listening Club safety and moderation built in the core app, including invite-only entry, club rules, reporting, and an organizer audit log. The public clickable demo is not on the live host yet.'],
-  Soon: [...offer.roadmapSoon, 'Group video calls with guest links.', 'Automatic nightly backups, tested so they can actually be restored.', 'Sample members and conversations in the demo, so it feels lived in.', 'Safe video-call links for visitors trying the demo.', 'Guided tours and a leader view in the demo.', 'Better phone layouts and accessibility.', 'A public clickable K-pop Listening Club demo, after the live host is updated.'],
+  Now: [...offer.roadmapNow, 'A live community demo you can open in your browser at demo.refugesite.com.', 'Core community app foundation already running every week for a real faith-based community with calm, sensory-friendly themes.', 'Small club demos: a running club schedule and a golf tee-time sheet.', 'K-pop Listening Club safety and moderation built in the core app, including invite-only entry, club rules, reporting, and an organizer audit log. The public clickable demo is not on the public demo website yet.'],
+  Soon: [...offer.roadmapSoon, 'Group video calls with guest links.', 'Automatic nightly backups, tested so they can actually be restored.', 'Sample members and conversations in the demo, so it feels lived in.', 'Safe video-call links for visitors trying the demo.', 'Guided tours and a leader view in the demo.', 'Better phone layouts and accessibility.', 'A public clickable K-pop Listening Club demo, after the public demo website is updated.'],
   Planned: ['Courses for teaching in sequence, usable by any community.', 'Use the app even with a weak or no signal, and catch up when you reconnect.', 'Your own colors, logo, and name for each community.', 'Pricing and pilot groups, once the product is ready. Nothing is for sale today.'],
 };
 const roadmapPage = `
@@ -717,7 +717,7 @@ const partnerChapters = [
 const demoScriptSteps = [
   { time: '0:00-0:45', label: 'Start on / (Home)', note: 'Let leaders click the 4 calm themes, try Comfort Only vs. Prayer Request, scan the 60-second Before/After, live screenshots, and rhythm-first cards, and tap the interactive calm GIPHY preview.' },
   { time: '0:45-1:30', label: 'Open demo.refugesite.com', note: 'Show real Spaces and a live calm Feed in the browser demo while noting it uses sample demo content.' },
-  { time: '1:30-2:15', label: 'Visit /use-cases/', note: 'Walk through the live Running and Golf club demos (plus screenshots), then the K-pop Listening Club safety cards. Point clearly to every Soon badge, and note that the public K-pop demo is not on the live host yet.' },
+  { time: '1:30-2:15', label: 'Visit /use-cases/', note: 'Walk through the live Running and Golf club demos (plus screenshots), then the K-pop Listening Club safety cards. Point clearly to every Soon badge, and note that the public K-pop demo is not on the public demo website yet.' },
   { time: '2:15-3:00', label: 'Close on /pilot/#how-pilots-work', note: 'Explain the proposed 20-minute white-glove setup and confirm nothing is for sale or collecting emails yet.' },
 ];
 
