@@ -6,7 +6,7 @@ Static marketing **demo** site for [Refuge](https://github.com/neiljaywarner/ref
 
 ## Pages
 
-`/` home (interactive theme & intent playground, before/after comparison, live demo screenshots), `/products/` plus `communities`, `video`, `courses`, `groups`, `/use-cases/` (study groups, running clubs, golf clubs, churches with live demo screenshots), `/compare/`, `/roadmap/`, `/pricing/`, `/pilot/` (white-glove walkthrough, organizer FAQ, partner co-branding, 3-minute demo script, investor milestones, 1-page printable summary), `/contact/`, and `/waitlist/`.
+`/` home (interactive theme & intent playground, before/after comparison, live demo screenshots), `/products/` plus `communities`, `video`, `courses`, `groups`, `/use-cases/` (study groups, running clubs, golf clubs, music clubs with the K-pop Listening Club safety notes, churches with live demo screenshots), `/compare/`, `/roadmap/`, `/pricing/`, `/pilot/` (white-glove walkthrough, organizer FAQ, partner co-branding, 3-minute demo script, investor milestones, 1-page printable summary), `/contact/`, and `/waitlist/`. See [`docs/wiki/Home.md`](docs/wiki/Home.md) for the sales-demo wiki.
 
 ## Build
 

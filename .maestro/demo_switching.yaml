@@ -23,5 +23,12 @@ url: http://127.0.0.1:4173
 - assertVisible: "Running club demo"
 - assertVisible: "Golf club demo"
 - assertVisible: "Community demo"
+- assertVisible: "Music clubs"
 - assertVisible:
     text: ".*made-up guest names.*"
+- scrollUntilVisible:
+    element: "Music clubs and the K-pop Listening Club"
+    direction: DOWN
+- assertVisible: "Music clubs and the K-pop Listening Club"
+- assertVisible: "Invite-only access"
+- assertVisible: "Interactive Demo Mode"

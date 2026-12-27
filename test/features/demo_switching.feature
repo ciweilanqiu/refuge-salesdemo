@@ -21,6 +21,15 @@ Feature: Tenant and demo switching
     And I should see "made-up guest names"
     And I should see "Soon"
 
+  Scenario: Use cases page features the K-pop Listening Club without a live demo link
+    Given I open the sales demo use cases page
+    Then I should see "Music clubs and the K-pop Listening Club"
+    And I should see "Starlight Listening Club"
+    And I should see "Invite-only access"
+    And I should see "Reported posts"
+    And I should see "Interactive Demo Mode"
+    And I should see "The public clickable K-pop demo is not live yet"
+
   Scenario: Visitor can move from home to use cases and back through main navigation
     Given I open the sales demo home page
     When I follow "Use cases"
