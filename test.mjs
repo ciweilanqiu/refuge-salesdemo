@@ -316,6 +316,7 @@ if (existsSync('docs/wiki/Music-Clubs.md')) {
   const wikiMusic = read('docs/wiki/Music-Clubs.md');
   check(/K-pop Listening Club/.test(wikiMusic) && /invite-only/i.test(wikiMusic) && /Reported posts/.test(wikiMusic) && /Demo Mode/.test(wikiMusic), 'Music Clubs wiki page is missing safety or demo-mode notes');
   check(/not on the public demo website yet/i.test(wikiMusic), 'Music Clubs wiki page must say the public K-pop demo is not live yet');
+  check(/not on the live sales website yet/i.test(read('docs/wiki/Home.md')), 'sales demo wiki Home must say the Music Club section is not on the live sales website yet');
   check(!/demo\.refugesite\.com\/demo\/kpop-club/.test(wikiMusic) && !/refuge-kpop-demo/.test(wikiMusic), 'Music Clubs wiki page must not send readers to an undeployed or private K-pop host');
 }
 check(/Coming soon/.test(readme) && /Request early access|early-access form/i.test(readme), 'README drops the coming-soon fallback or the early-access form');

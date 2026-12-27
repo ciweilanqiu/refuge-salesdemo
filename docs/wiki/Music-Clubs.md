@@ -6,6 +6,8 @@ The featured sample on the sales site is the **K-pop Listening Club**, shown as 
 
 ## What the sales site shows
 
+The sales-site source describes the Music Club section at `/use-cases/#music`. The public sales website has not been redeployed yet, so visitors still see the previous use-cases page.
+
 On `/use-cases/#music` the site describes:
 
 - A weekly listening-party rhythm card with tracklist, comeback countdown, and album notes
