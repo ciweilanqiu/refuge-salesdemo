@@ -183,6 +183,17 @@ if (liveProofMatch) {
 }
 
 check(/BEMA/.test(useCases) && /Running clubs/i.test(useCases) && /rhythm/i.test(useCases), 'use-cases is missing BEMA/running rhythm coverage');
+check(/Music clubs/i.test(useCases) && /K-pop Listening Club/.test(useCases) && /Starlight Listening Club/.test(useCases), 'use-cases is missing the Music Club / K-pop Listening Club showcase');
+check(/id="kpop-safety"/.test(useCases) && /Invite-only access/.test(useCases) && /invite codes that expire/.test(useCases), 'use-cases is missing invite-only K-pop safety copy');
+check(/picks a nickname/.test(useCases) && /agrees to the club rules/.test(useCases), 'use-cases is missing join-time nickname and club rules');
+check(/report a post in one tap/.test(useCases) && /Spoiler-tagged notes stay covered/.test(useCases), 'use-cases is missing one-tap reporting or spoiler controls');
+check(/Reported posts/.test(useCases) && /append-only audit log/.test(useCases) && /One-click hide/.test(useCases), 'use-cases is missing organizer moderation or the audit log');
+check(/Interactive Demo Mode/.test(useCases) && /Organizer and Member views/.test(useCases), 'use-cases is missing Interactive Demo Mode for Organizer and Member views');
+check(/public clickable K-pop demo is not live yet/.test(useCases) && /public clickable demo is not live yet/.test(useCases), 'use-cases must say the K-pop demo is not live yet');
+check(!/demo\.refugesite\.com\/demo\/kpop-club/.test(useCases) && !/kpop[0-9]*\.refugesite\.com/.test(useCases), 'use-cases must not send visitors to an undeployed or private K-pop host');
+check(!/refuge-kpop-demo/.test(useCases), 'use-cases must not link the private K-pop planning repo');
+check(/K-pop Listening Club/.test(home) && /music clubs/i.test(home), 'home is missing Music Club / K-pop Listening Club coverage');
+check(!/demo\.refugesite\.com\/demo\/kpop-club/.test(home), 'home must not send visitors to an undeployed K-pop demo path');
 check(/chip-soon/.test(useCases), 'use-cases is missing Soon badges (#7)');
 for (const upcoming of ['Events', 'Direct messages', 'Group video', 'Guest links', 'Courses']) {
   const re = new RegExp(`<li>[^<]*${upcoming}(?:(?!</li>)[\\s\\S])*chip-soon[^>]*>[^<]*Soon`, 'i');
@@ -294,6 +305,14 @@ if (existsSync('firebase.json')) {
 const readme = read('README.md');
 check(readme.includes('/api/contact') && readme.includes('sales@refugesite.com') && readme.includes('support@refugesite.com') && readme.includes('/pilot/') && readme.includes('/waitlist/') && readme.includes('firebase.json'), 'README.md out of sync with live routes or the early-access form');
 check(readme.includes('docs/early-access-plain-language.md') && readme.includes('docs/early-access.md'), 'README does not link the early-access notes');
+check(readme.includes('docs/wiki/Home.md') && /music clubs/i.test(readme) && /K-pop Listening Club/.test(readme), 'README is missing the wiki link or Music Club coverage');
+check(existsSync('docs/wiki/Home.md') && existsSync('docs/wiki/Music-Clubs.md'), 'sales demo wiki pages are missing');
+if (existsSync('docs/wiki/Music-Clubs.md')) {
+  const wikiMusic = read('docs/wiki/Music-Clubs.md');
+  check(/K-pop Listening Club/.test(wikiMusic) && /invite-only/i.test(wikiMusic) && /Reported posts/.test(wikiMusic) && /Demo Mode/.test(wikiMusic), 'Music Clubs wiki page is missing safety or demo-mode notes');
+  check(/not on the live host yet/i.test(wikiMusic), 'Music Clubs wiki page must say the public K-pop demo is not live yet');
+  check(!/demo\.refugesite\.com\/demo\/kpop-club/.test(wikiMusic) && !/refuge-kpop-demo/.test(wikiMusic), 'Music Clubs wiki page must not send readers to an undeployed or private K-pop host');
+}
 check(/Coming soon/.test(readme) && /Request early access|early-access form/i.test(readme), 'README drops the coming-soon fallback or the early-access form');
 const compose = existsSync('deploy/compose.yaml') ? read('deploy/compose.yaml') : '';
 const caddy = existsSync('deploy/Caddyfile') ? read('deploy/Caddyfile') : '';

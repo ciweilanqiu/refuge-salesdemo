@@ -97,14 +97,14 @@ const products = [
     features: [
       ['Lessons in order', 'Organize material into courses and lessons so members can follow a path.'],
       ['Video lessons', 'Lesson videos play right inside the community, so members do not have to go anywhere else.'],
-      ['Made for any group', 'Courses work for any community that teaches, from a Bible study to a beginner running program.'],
+      ['Made for any group', 'Courses work for any community that teaches, from a Bible study to a beginner running program or a music club listening guide.'],
       ['Discussion alongside', 'Members can talk about a lesson in the same place they watch it.'],
     ],
   },
   {
     slug: 'groups', name: 'Refuge for Churches and Groups',
-    tag: 'A fit for faith groups, clubs, and small communities.',
-    lead: 'Refuge started with a faith-based community and is built for the people who run groups like it: pastors, organizers, and volunteers.',
+    tag: 'A fit for faith groups, clubs, music clubs, and small communities.',
+    lead: 'Refuge started with a faith-based community and is built for the people who run groups like it: pastors, organizers, club captains, and volunteers.',
     features: [
       ['Your branding', 'Your name, logo, and colors, so your community looks like your community.'],
       ['Gentle by default', 'Digest-style notifications and clear norms, so the community stays welcoming rather than noisy.'],
@@ -168,6 +168,20 @@ const rhythmCards = [
       ['7:50 a.m. Group C', '1 of 4 open', 'open'],
     ],
     footer: 'Try the sample tee sheet at the Golf club demo.',
+  },
+  {
+    chrome: 'K-pop Listening Club',
+    badgeClass: 'chip-built',
+    badgeText: 'Working in core app',
+    kicker: 'This week\'s comeback listening party',
+    title: 'Friday Tracklist & Album Notes',
+    summary: 'Fans, youth groups, and families share comeback listening parties, track talk, and album notes in a quiet invite-only club.',
+    rows: [
+      ['Comeback listening party', 'Invite-only', 'open'],
+      ['Spoiler-covered track notes', 'Tap to reveal', 'open'],
+      ['Organizer Reported posts queue', 'One-tap hide', ''],
+    ],
+    footer: 'Built for the fictional Starlight Listening Club. The public clickable demo is not on the live host yet.',
   },
 ];
 
@@ -323,7 +337,7 @@ const home = `
   <div>
     <p class="eyebrow">A calm home for your community</p>
     <h1>A quiet, members-only home built around your group's weekly rhythm.</h1>
-    <p class="lead">Refuge is a community and app platform in active development for faith groups, study circles, running clubs, and local clubs. Spaces and a feed are in the live demo now. Messages, events, and group video are coming soon, in one place that feels quiet and safe.</p>
+    <p class="lead">Refuge is a community and app platform in active development for faith groups, study circles, running clubs, music clubs, and local clubs. Spaces and a feed are in the live demo now. Messages, events, and group video are coming soon, in one place that feels quiet and safe.</p>
     <p class="cta"><a class="btn js-contact-soon" href="/waitlist/">${esc(offer.pilotCtaLabel)}</a> <a class="btn ghost" href="/contact/">Request early access</a> <a class="btn ghost" href="https://demo.refugesite.com">Try the live demo</a> <a class="btn ghost" href="/pilot/">How pilots &amp; direction work</a></p>
     <p class="hero-note"><strong>Honest status:</strong> Proposed ${esc(offer.priceLabel)} per community. Not open for sale yet. Zero paid customers or made-up metrics.</p>
   </div>
@@ -388,7 +402,7 @@ const home = `
   <div class="grid3">
     ${rhythmCards.map(renderRhythmCard).join('\n')}
   </div>
-  <p class="cta-dark"><a class="btn" href="/use-cases/">See BEMA, running &amp; golf examples</a> <a class="btn ghost-dark" href="/pilot/">Read the pilot walkthrough</a></p>
+  <p class="cta-dark"><a class="btn" href="/use-cases/">See BEMA, running, golf &amp; music examples</a> <a class="btn ghost-dark" href="/pilot/">Read the pilot walkthrough</a></p>
 </section>
 
 <section class="wrap block">
@@ -492,7 +506,7 @@ ${tiers.map((t) => `  <article class="card tier"><h2>${t.name}</h2><p class="mut
 </div>
 <div class="card card-warm mt-2">
   <h2>White-glove onboarding &amp; agile custom group touches</h2>
-  <p>Busy leaders should not have to fight settings pages. When pilots open, we plan to offer optional hands-on setup (name, colors, spaces, past-post import, and custom weekly rhythm cards for clubs or study groups) without enterprise agency bills.</p>
+  <p>Busy leaders should not have to fight settings pages. When pilots open, we plan to offer optional hands-on setup (name, colors, spaces, past-post import, and custom weekly rhythm cards for clubs, music clubs, or study groups) without enterprise agency bills.</p>
   <p class="mb-0"><a href="/pilot/">Read the 4-step pilot walkthrough &amp; partner guide</a></p>
 </div>
 <p class="center"><a class="btn js-contact-soon" href="/waitlist/">${esc(offer.pilotCtaLabel)}</a></p></section>`;
@@ -538,6 +552,50 @@ const useCases = [
     ],
   },
   {
+    id: 'music',
+    name: 'Music clubs and the K-pop Listening Club',
+    lead: 'A calm, invite-only home for fans, youth groups, and families who want comeback listening parties, track discussions, and album notes without ads, stranger messages, or an endless recommendation feed.',
+    items: [
+      ['Weekly listening-party rhythm card with this week\'s tracklist, comeback countdown, and album notes pinned at the top', 'built'],
+      ['Spaces for announcements, a comeback lounge, listening parties, and fan art, with a calm feed for track talk', 'built'],
+      ['Spoiler-friendly discussion controls so track and comeback notes stay covered until a member taps to reveal them', 'built'],
+      ['Invite-only club entry with verified accounts and organizer-issued invite codes that expire and have limited uses', 'built'],
+      ['Events for listening parties and group video with guest links for a family watch-along', 'soon'],
+    ],
+    extra: `
+<div class="card card-warm mt-2" id="kpop-safety">
+  <h3>Preteen safety and moderation for the K-pop Listening Club</h3>
+  <p>The featured sample is the fictional Starlight Listening Club. These safety pieces are working in the core app. The public clickable K-pop demo is not live yet, so this page describes the safety features without sending you to a sample club that is not showing them.</p>
+  <div class="grid2 mt-1">
+    <article class="card">
+      <h3>Invite-only access</h3>
+      <p>Members enter through a verified account and an organizer-issued invite code. Codes expire and have limited uses. There is no open public discovery and no unsolicited stranger messages.</p>
+      <p class="mb-0">${statusBadge.built}</p>
+    </article>
+    <article class="card">
+      <h3>Clear club rules at join time</h3>
+      <p>Before entering, each member picks a nickname and agrees to the club rules: be kind, never share a full name, school, address, or phone number, and tell an organizer if something feels wrong.</p>
+      <p class="mb-0">${statusBadge.built}</p>
+    </article>
+    <article class="card">
+      <h3>Built-in safety and reporting</h3>
+      <p>Members can report a post in one tap. Spoiler-tagged notes stay covered until tapped. Direct messages stay off until an organizer turns them on and both members opt in. Preteen-appropriate calm-tech boundaries keep the club quiet and kind.</p>
+      <p class="mb-0">${statusBadge.built}</p>
+    </article>
+    <article class="card">
+      <h3>Organizer moderation and audit log</h3>
+      <p>Organizers work from a dedicated Reported posts queue. One-click hide actions update member feeds right away. An append-only audit log records reports, hides, invites, joins, and role changes so organizers can see what happened.</p>
+      <p class="mb-0">${statusBadge.built}</p>
+    </article>
+    <article class="card">
+      <h3>Interactive Demo Mode</h3>
+      <p>Organizers and parents can preview both Organizer and Member views in Demo Mode, with sample reports and no real member accounts. The public clickable K-pop demo is coming soon, after the live host is updated.</p>
+      <p class="mb-0">${statusBadge.built} ${statusBadge.soon}</p>
+    </article>
+  </div>
+</div>`,
+  },
+  {
     id: 'groups',
     name: 'Churches and small communities',
     proofId: 'community',
@@ -553,16 +611,16 @@ const useCases = [
 ];
 
 const useCasesPage = `
-<section class="hero small"><div class="wrap"><p class="eyebrow">${proposed} use cases</p><h1>Made for groups shaped by a weekly rhythm.</h1><p class="lead">These are honest illustrations of how different groups can use Refuge. Each line shows what is in the live demo today, what works in our core codebase, and what is coming soon.</p><p class="cta"><a class="btn" href="https://refuge-runclub-demo.web.app">Running club demo</a> <a class="btn ghost" href="https://refuge-golfclub-demo.web.app">Golf club demo</a> <a class="btn ghost" href="https://demo.refugesite.com">Community demo</a> <a class="btn ghost" href="/pilot/">How white-glove setup works</a></p><p>Three clickable browser demos using fictional clubs, made-up guest names, and sample data.</p></div></section>
-${useCases.map((u) => `<section class="wrap block" id="${u.id}"><h2>${u.name}</h2><p class="lead dark">${u.lead}</p><div class="card"><ul>${u.items.map(([text, st]) => `<li>${text} ${statusBadge[st]}</li>`).join('')}</ul></div>${u.demo ? `<p class="cta-dark"><a class="btn" href="${u.demo[0]}">${u.demo[1]}</a></p><p class="muted">${u.demo[2]} Live shared demo with made-up guest names; resets nightly.</p>` : ''}${u.proofId ? renderLiveProofCard(liveProofById[u.proofId], 'proof-card-inline') : ''}</section>`).join('\n')}
+<section class="hero small"><div class="wrap"><p class="eyebrow">${proposed} use cases</p><h1>Made for groups shaped by a weekly rhythm.</h1><p class="lead">These are honest illustrations of how different groups can use Refuge. Each line shows what is in the live demo today, what works in our core codebase, and what is coming soon.</p><p class="cta"><a class="btn" href="https://refuge-runclub-demo.web.app">Running club demo</a> <a class="btn ghost" href="https://refuge-golfclub-demo.web.app">Golf club demo</a> <a class="btn ghost" href="https://demo.refugesite.com">Community demo</a> <a class="btn ghost" href="/use-cases/#music">Music clubs</a> <a class="btn ghost" href="/pilot/">How white-glove setup works</a></p><p>Three clickable browser demos using fictional clubs, made-up guest names, and sample data. Music clubs, including the K-pop Listening Club, are illustrated here from the core app; their public clickable demo is not live yet.</p></div></section>
+${useCases.map((u) => `<section class="wrap block" id="${u.id}"><h2>${u.name}</h2><p class="lead dark">${u.lead}</p><div class="card"><ul>${u.items.map(([text, st]) => `<li>${text} ${statusBadge[st]}</li>`).join('')}</ul></div>${u.demo ? `<p class="cta-dark"><a class="btn" href="${u.demo[0]}">${u.demo[1]}</a></p><p class="muted">${u.demo[2]} Live shared demo with made-up guest names; resets nightly.</p>` : ''}${u.proofId ? renderLiveProofCard(liveProofById[u.proofId], 'proof-card-inline') : ''}${u.extra || ''}</section>`).join('\n')}
 <section class="wrap block"><p class="note">Proposed scope. Every badge above reflects what is live in the web demo today vs. built in our core app or coming soon; see the <a href="/roadmap/">roadmap</a> or <a href="/pilot/">pilot overview</a> for details.</p>
 <p class="cta-dark"><a class="btn" href="/contact/">Contact us</a></p></section>`;
 
 const refugeFocus = [
-  'Rhythm-first home: your group\'s weekly study, run schedule, or tee sheet sits front and center instead of getting buried in chat.',
+  'Rhythm-first home: your group\'s weekly study, run schedule, tee sheet, or listening-party tracklist sits front and center instead of getting buried in chat.',
   'Calm, PG-safe GIPHY tools: while standard tools only drop looping GIFs, Refuge\'s core app keeps still previews calm until tapped, filters to PG, supports custom Animated Text phrases, and includes mobile GIPHY Clips with Powered by GIPHY attribution.',
   'Members-only privacy: each community is kept in its own separate private data box, never mixed with other groups and never sold.',
-  'Proposed ' + offer.priceLabel + ' community pricing: roughly half the price of creator suites ($89 to $199/mo), built for churches, study groups, and clubs rather than ad funnels.',
+  'Proposed ' + offer.priceLabel + ' community pricing: roughly half the price of creator suites ($89 to $199/mo), built for churches, study groups, clubs, and music clubs rather than ad funnels.',
   'White-glove setup & agile custom modules: friendly 20-minute onboarding plus fast custom rhythm cards without enterprise prices.',
 ];
 const rivals = [
@@ -577,7 +635,7 @@ const comparePage = `
 <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison table"><table class="compare-table">
   <thead><tr><th>What organizers care about</th><th>Typical chat &amp; creator tools</th><th>Refuge direction</th></tr></thead>
   <tbody>
-    <tr><td><strong>Weekly group rhythm</strong></td><td>Buried under chat messages or general activity feeds</td><td>Pinned this-week card at the top for studies, runs, and golf</td></tr>
+    <tr><td><strong>Weekly group rhythm</strong></td><td>Buried under chat messages or general activity feeds</td><td>Pinned this-week card at the top for studies, runs, golf, and listening parties</td></tr>
     <tr><td><strong>GIFs &amp; fun expression</strong></td><td>Circle offers standard editor GIFs; chat apps autoplay loops</td><td>Still previews until tapped, strict PG filter, custom animated text, phone Clips (Powered by GIPHY)</td></tr>
     <tr><td><strong>Sensory &amp; notification calm</strong></td><td>Unread badges, noisy pings, bright feeds</td><td>Four soothing themes, zero red unread stress, gentle care tags</td></tr>
     <tr><td><strong>Cost &amp; onboarding</strong></td><td>$89 to $199+/mo creator suites plus video bills, or ad-supported free chat</td><td>Proposed ${esc(offer.priceLabel)} per community with 20-minute white-glove setup</td></tr>
@@ -587,8 +645,8 @@ const comparePage = `
 ${rivals.map((r) => `<section class="wrap block" id="${r.id}"><h2>Refuge vs ${r.name}</h2><div class="grid2"><article class="card"><h3>What ${r.name} says on its site</h3><ul>${r.says.map((x) => `<li>${x}</li>`).join('')}</ul><p class="muted">Source: <a href="${r.src}" rel="noopener">${r.src.replace('https://', '')}</a></p></article><article class="card"><h3>Where each fits</h3><p><strong>Choose ${r.name} if:</strong> ${r.pick}</p><p><strong>Where Refuge differs:</strong> ${r.diff}</p></article></div></section>`).join('\n')}`;
 
 const roadmap = {
-  Now: [...offer.roadmapNow, 'A live community demo you can open in your browser at demo.refugesite.com.', 'Core community app foundation already running every week for a real faith-based community with calm, sensory-friendly themes.', 'Small club demos: a running club schedule and a golf tee-time sheet.'],
-  Soon: [...offer.roadmapSoon, 'Group video calls with guest links.', 'Automatic nightly backups, tested so they can actually be restored.', 'Sample members and conversations in the demo, so it feels lived in.', 'Safe video-call links for visitors trying the demo.', 'Guided tours and a leader view in the demo.', 'Better phone layouts and accessibility.'],
+  Now: [...offer.roadmapNow, 'A live community demo you can open in your browser at demo.refugesite.com.', 'Core community app foundation already running every week for a real faith-based community with calm, sensory-friendly themes.', 'Small club demos: a running club schedule and a golf tee-time sheet.', 'K-pop Listening Club safety and moderation built in the core app, including invite-only entry, club rules, reporting, and an organizer audit log. The public clickable demo is not on the live host yet.'],
+  Soon: [...offer.roadmapSoon, 'Group video calls with guest links.', 'Automatic nightly backups, tested so they can actually be restored.', 'Sample members and conversations in the demo, so it feels lived in.', 'Safe video-call links for visitors trying the demo.', 'Guided tours and a leader view in the demo.', 'Better phone layouts and accessibility.', 'A public clickable K-pop Listening Club demo, after the live host is updated.'],
   Planned: ['Courses for teaching in sequence, usable by any community.', 'Use the app even with a weak or no signal, and catch up when you reconnect.', 'Your own colors, logo, and name for each community.', 'Pricing and pilot groups, once the product is ready. Nothing is for sale today.'],
 };
 const roadmapPage = `
@@ -648,12 +706,18 @@ const partnerChapters = [
     detail: 'Capped four-player Saturday tee sheet with clear Full labels.',
     isolation: 'Separate private data box #3',
   },
+  {
+    tag: 'Sample music chapter',
+    title: 'Starlight Listening Club',
+    detail: 'Invite-only K-pop listening parties, spoiler-covered track notes, and an organizer Reported posts queue.',
+    isolation: 'Separate private data box #4',
+  },
 ];
 
 const demoScriptSteps = [
   { time: '0:00-0:45', label: 'Start on / (Home)', note: 'Let leaders click the 4 calm themes, try Comfort Only vs. Prayer Request, scan the 60-second Before/After, live screenshots, and rhythm-first cards, and tap the interactive calm GIPHY preview.' },
   { time: '0:45-1:30', label: 'Open demo.refugesite.com', note: 'Show real Spaces and a live calm Feed in the browser demo while noting it uses sample demo content.' },
-  { time: '1:30-2:15', label: 'Visit /use-cases/', note: 'Walk through the live Running and Golf club demos (plus screenshots) and point clearly to every Soon badge.' },
+  { time: '1:30-2:15', label: 'Visit /use-cases/', note: 'Walk through the live Running and Golf club demos (plus screenshots), then the K-pop Listening Club safety cards. Point clearly to every Soon badge, and note that the public K-pop demo is not on the live host yet.' },
   { time: '2:15-3:00', label: 'Close on /pilot/#how-pilots-work', note: 'Explain the proposed 20-minute white-glove setup and confirm nothing is for sale or collecting emails yet.' },
 ];
 
@@ -753,9 +817,9 @@ const pilotPage = `
   <div class="grid2">
     <article class="card">
       <h3>Who Refuge helps most</h3>
-      <p>Churches, weekly study circles, running and golf clubs, care groups, and neurodivergent communities who feel pushed out by ad-driven social feeds or priced out of $89 to $199/mo creator platforms.</p>
+      <p>Churches, weekly study circles, running and golf clubs, music clubs, care groups, and neurodivergent communities who feel pushed out by ad-driven social feeds or priced out of $89 to $199/mo creator platforms.</p>
       <ul>
-        <li><strong>What to demo today:</strong> Walk leaders through <a href="https://demo.refugesite.com">the live community demo</a> and the <a href="/use-cases/">running &amp; golf club demos</a>, while clearly noting which pieces are still sample data or coming soon.</li>
+        <li><strong>What to demo today:</strong> Walk leaders through <a href="https://demo.refugesite.com">the live community demo</a> and the <a href="/use-cases/">running &amp; golf club demos</a>, then the <a href="/use-cases/#music">K-pop Listening Club safety notes</a>, while clearly noting which pieces are still sample data, built in the core app, or coming soon.</li>
         <li><strong>When to recommend another tool:</strong> If a group needs live payments, complex marketing automations, or 100% turnkey production today, recommend <a href="/compare/#circle">Circle</a> or <a href="/compare/#band">BAND</a> honestly.</li>
       </ul>
     </article>
@@ -843,7 +907,7 @@ const pilotPage = `
       <div>
         <h4>What it does differently</h4>
         <ul>
-          <li><strong>Weekly rhythm first:</strong> Puts this week's study link, run pace groups, or tee sheet at the top instead of burying it in chat.</li>
+          <li><strong>Weekly rhythm first:</strong> Puts this week's study link, run pace groups, tee sheet, or listening-party tracklist at the top instead of burying it in chat.</li>
           <li><strong>Sensory &amp; family calm:</strong> Four soothing themes (Clean Slate, Sage, Monastic Dark, High Contrast), gentle intent tags, and tap-to-play PG GIPHY tools.</li>
           <li><strong>Private per community:</strong> Each group sits in its own separate data box, plus optional 20-minute white-glove setup once pilots open.</li>
         </ul>
@@ -898,11 +962,11 @@ const waitlistPage = earlyAccessPage;
 const notFound = `<section class="hero small"><div class="wrap"><h1>Page not found</h1><p class="lead"><a href="/">Back to the home page</a></p></div></section>`;
 
 const out = (path, html) => { mkdirSync(`public${path}`, { recursive: true }); writeFileSync(`public${path}index.html`, html); };
-out('/', page({ title: 'Refuge (demo): calm, rhythm-first home for your community', desc: 'Demo site for Refuge, a calm members-only community platform built around weekly rhythms for faith groups, study circles, and clubs. Not live yet.', body: home, current: '/' }));
+out('/', page({ title: 'Refuge (demo): calm, rhythm-first home for your community', desc: 'Demo site for Refuge, a calm members-only community platform built around weekly rhythms for faith groups, study circles, clubs, and music clubs. Not live yet.', body: home, current: '/' }));
 out('/products/', page({ title: 'Products (proposed) | Refuge demo', desc: 'Proposed Refuge products: Communities, Video, Courses, and Churches and Groups.', body: productsIndex, current: '/products/' }));
 for (const p of products) out(`/products/${p.slug}/`, page({ title: `${p.name} (proposed) | Refuge demo`, desc: p.lead, body: productPage(p), current: '/products/' }));
 out('/pricing/', page({ title: 'Proposed pricing | Refuge demo', desc: `${offer.headline} ${offer.disclaimer}`, body: pricing, current: '/pricing/' }));
-out('/use-cases/', page({ title: 'Use cases (proposed) | Refuge demo', desc: 'How weekly study groups, running clubs, golf clubs, and churches could use Refuge. Proposed, not live yet.', body: useCasesPage, current: '/use-cases/' }));
+out('/use-cases/', page({ title: 'Use cases (proposed) | Refuge demo', desc: 'How weekly study groups, running clubs, golf clubs, music clubs, and churches could use Refuge. Proposed, not live yet.', body: useCasesPage, current: '/use-cases/' }));
 out('/compare/', page({ title: 'Refuge vs Circle, Discord, BAND, GroupMe | Refuge demo', desc: 'A fair comparison of Refuge with Circle, Discord, BAND, and GroupMe, based on their public sites.', body: comparePage, current: '/compare/' }));
 out('/roadmap/', page({ title: 'Roadmap: now, soon, planned | Refuge demo', desc: 'What Refuge has now, what is coming soon, and what is planned.', body: roadmapPage, current: '/roadmap/' }));
 out('/pilot/', page({ title: 'Proposed white-glove pilots & direction | Refuge demo', desc: 'How a proposed Refuge white-glove pilot works, what is accomplished so far, and honest notes for organizers, partners, and investors.', body: pilotPage, current: '/pilot/', bodyClass: 'has-share-page' }));
