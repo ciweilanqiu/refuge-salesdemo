@@ -29,6 +29,7 @@ Feature: Tenant and demo switching
     And I should see "Reported posts"
     And I should see "Interactive Demo Mode"
     And I should see "The public clickable K-pop demo is not live yet"
+    And the Music Club section should have no live demo link
 
   Scenario: Visitor can move from home to use cases and back through main navigation
     Given I open the sales demo home page

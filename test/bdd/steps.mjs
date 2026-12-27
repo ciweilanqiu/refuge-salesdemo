@@ -48,6 +48,16 @@ export function createSteps() {
     assert.equal(link.getAttribute('href'), href);
   });
 
+  define(steps, /^the Music Club section should have no live demo link$/, async (session) => {
+    const section = session.document.getElementById('music');
+    assert.ok(section, 'Missing Music Club section');
+    const links = [...section.querySelectorAll('a[href]')];
+    for (const link of links) {
+      const href = link.getAttribute('href') || '';
+      assert.equal(/^https?:\/\//.test(href), false, `Music Club section should not include a live demo link: ${href}`);
+    }
+  });
+
   define(steps, /^the page title should include "([^"]+)"$/, async (session, text) => {
     assert.match(session.document.title, new RegExp(text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   });
