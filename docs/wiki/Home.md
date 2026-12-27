@@ -16,7 +16,7 @@ The site is a demonstration. Nothing is for sale yet. Keep `noindex, nofollow` a
 - Running club demo: `https://refuge-runclub-demo.web.app`
 - Golf club demo: `https://refuge-golfclub-demo.web.app`
 
-The K-pop Listening Club is built in the core app. Its public clickable demo is not on the live host yet, so the sales site does not send visitors to that path.
+The K-pop Listening Club is built in the core app. Its public clickable demo is not on the public demo website yet, so the sales site does not send visitors to that path. The Music Club section is on `main` in this repository and is not on the live sales website yet.
 
 ## Honesty rules
 
