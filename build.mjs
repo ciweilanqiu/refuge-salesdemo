@@ -484,14 +484,14 @@ ${products.map((p) => `  <article class="card"><h2><a href="/products/${p.slug}/
 </div></section>`;
 
 const productPage = (p) => `
+<div class="wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/products/">Products</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">${esc(p.name)}</span></nav></div>
 <section class="hero small"><div class="wrap"><p class="eyebrow">${proposed} product</p><h1>${p.name}</h1><p class="lead">${p.lead}</p>
 <p class="cta"><a class="btn js-contact-soon" href="/waitlist/">${esc(offer.pilotCtaLabel)}</a> <a class="btn ghost" href="/pricing/">See pricing</a></p></div></section>
 <section class="wrap block"><h2>What it would include</h2>
 <div class="grid2">
 ${p.features.map(([t, d]) => `  <article class="card"><h3>${t}</h3><p>${d}</p></article>`).join('\n')}
 </div>
-<p class="note">Proposed scope. Features described here are drawn from what the Refuge project is building or exploring, and are not a promise of availability.</p>
-<p><a href="/products/">&larr; All products</a></p></section>`;
+<p class="note">Proposed scope. Features described here are drawn from what the Refuge project is building or exploring, and are not a promise of availability.</p></section>`;
 
 const pricing = `
 <section class="hero small"><div class="wrap"><p class="eyebrow">Proposed pricing</p><h1>${esc(offer.headline)}</h1><p class="lead">${esc(offer.disclaimer)}</p></div></section>
@@ -632,7 +632,7 @@ const rivals = [
 const comparePage = `
 <section class="hero small"><div class="wrap"><p class="eyebrow">Comparisons</p><h1>How Refuge compares, fairly.</h1><p class="lead">Each tool below is good at something. Refuge is not live for public sign-ups yet, so for many groups today the right choice is one of them.</p></div></section>
 <section class="wrap block"><h2>What Refuge focuses on</h2><div class="card"><ul>${refugeFocus.map((f) => `<li>${f}</li>`).join('')}</ul></div>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Comparison table"><table class="compare-table">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Feature comparison table"><table class="compare-table">
   <thead><tr><th>What organizers care about</th><th>Typical chat &amp; creator tools</th><th>Refuge direction</th></tr></thead>
   <tbody>
     <tr><td><strong>Weekly group rhythm</strong></td><td>Buried under chat messages or general activity feeds</td><td>Pinned this-week card at the top for studies, runs, golf, and listening parties</td></tr>
