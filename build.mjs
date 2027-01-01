@@ -632,6 +632,7 @@ const rivals = [
 const comparePage = `
 <section class="hero small"><div class="wrap"><p class="eyebrow">Comparisons</p><h1>How Refuge compares, fairly.</h1><p class="lead">Each tool below is good at something. Refuge is not live for public sign-ups yet, so for many groups today the right choice is one of them.</p></div></section>
 <section class="wrap block"><h2>What Refuge focuses on</h2><div class="card"><ul>${refugeFocus.map((f) => `<li>${f}</li>`).join('')}</ul></div>
+<p class="table-scroll-hint">Swipe sideways on narrow screens to compare every column.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Feature comparison table"><table class="compare-table">
   <thead><tr><th>What organizers care about</th><th>Typical chat &amp; creator tools</th><th>Refuge direction</th></tr></thead>
   <tbody>
@@ -767,6 +768,14 @@ const pilotPage = `
   <p class="lead">${esc(offer.headline)} ${esc(offer.disclaimer)} Here is how pilots would work once open, what is already built, and where Refuge is headed.</p>
   <p class="cta"><a class="btn js-contact-soon" href="/waitlist/">${esc(offer.pilotCtaLabel)}</a> <a class="btn ghost" href="#where-we-are-going">See progress snapshot</a> <a class="btn ghost" href="#share">1-page summary</a> <a class="btn ghost" href="#investors">Investor view</a></p>
 </div></section>
+<nav class="pilot-toc" aria-label="On this page"><div class="wrap pilot-toc-inner">
+  <a href="#how-pilots-work">How pilots work</a>
+  <a href="#organizer-faq">FAQ</a>
+  <a href="#where-we-are-going">Progress</a>
+  <a href="#partners">Partners</a>
+  <a href="#investors">Investors</a>
+  <a href="#share">1-page summary</a>
+</div></nav>
 
 <section class="wrap block" id="how-pilots-work">
   <h2>How a proposed white-glove pilot works</h2>
